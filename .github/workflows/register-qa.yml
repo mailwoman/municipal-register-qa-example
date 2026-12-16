@@ -1,0 +1,170 @@
+name: Municipal Register QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dirty-snapshot-must-fail:
+    name: Dirty snapshot (v1-dirty.csv) must fail strict gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run ISO 19160-3 audit on v1-dirty.csv
+        id: dirty_audit
+        continue-on-error: true
+        uses: mailwoman/register-validate-action@main
+        with:
+          input-csv: data/v1-dirty.csv
+          country: US
+          license: CC0-1.0
+          strict: "true"
+          report-name: v1-dirty-qa-report
+          mailwoman-ref: main
+
+      - name: Verify strict failure and expected defect counts
+        env:
+          AUDIT_OUTCOME: ${{ steps.dirty_audit.outcome }}
+          VERDICT: ${{ steps.dirty_audit.outputs.verdict }}
+          REPORT_JSON: ${{ steps.dirty_audit.outputs.report-json }}
+          REPORT_HTML: ${{ steps.dirty_audit.outputs.report-html }}
+          ERROR_COUNT: ${{ steps.dirty_audit.outputs.error-count }}
+          WARNING_COUNT: ${{ steps.dirty_audit.outputs.warning-count }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const assert = require("node:assert/strict");
+            const fs = require("node:fs");
+
+            assert.equal(process.env.AUDIT_OUTCOME, "failure", "Expected dirty_audit step outcome to be failure");
+            assert.equal(process.env.VERDICT, "fail", "Expected action output verdict to be fail");
+            assert.ok(Number(process.env.ERROR_COUNT) >= 2, `Expected error-count >= 2, got ${process.env.ERROR_COUNT}`);
+            assert.ok(Number(process.env.WARNING_COUNT) >= 4, `Expected warning-count >= 4, got ${process.env.WARNING_COUNT}`);
+
+            const jsonPath = process.env.REPORT_JSON;
+            const htmlPath = process.env.REPORT_HTML;
+            assert.ok(jsonPath && fs.existsSync(jsonPath), `Missing JSON report: ${jsonPath}`);
+            assert.ok(htmlPath && fs.existsSync(htmlPath), `Missing HTML report: ${htmlPath}`);
+
+            const html = fs.readFileSync(htmlPath, "utf8");
+            assert.ok(html.length > 500, "HTML report unexpectedly short");
+            assert.match(html, /ISO 19160-3/, "HTML report missing ISO 19160-3 heading");
+
+            const report = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+            assert.equal(report.summary.pass, false, "Expected report.summary.pass === false");
+            assert.ok(report.coordinates.nonFinite > 5, `Expected nonFinite > 5, got ${report.coordinates.nonFinite}`);
+            assert.equal(report.coordinates.nullIsland, 2, `Expected nullIsland === 2, got ${report.coordinates.nullIsland}`);
+            assert.equal(
+              report.duplicates.stackedPointsCount,
+              1,
+              `Expected exactly 1 stacked point (city-hall centroid only, never NULL coordinates), got ${report.duplicates.stackedPointsCount}`
+            );
+            assert.equal(
+              report.duplicates.stackedRecordsTotal,
+              6,
+              `Expected 6 stacked records at city-hall centroid, got ${report.duplicates.stackedRecordsTotal}`
+            );
+            for (const stack of report.duplicates.topStackedPoints) {
+              assert.ok(Number.isFinite(stack.lat) && Number.isFinite(stack.lon), "Stacked point must have finite coordinates");
+            }
+            assert.ok(report.completeness.missingStreetRaw >= 1, `Expected missingStreetRaw >= 1, got ${report.completeness.missingStreetRaw}`);
+            assert.ok(report.completeness.missingNumber >= 1, `Expected missingNumber >= 1, got ${report.completeness.missingNumber}`);
+            assert.ok(report.junk.headerLeaks >= 1, `Expected headerLeaks >= 1, got ${report.junk.headerLeaks}`);
+
+            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+            assert.ok(summaryPath && fs.existsSync(summaryPath), "GITHUB_STEP_SUMMARY was not written");
+            const summaryText = fs.readFileSync(summaryPath, "utf8");
+            assert.match(summaryText, /v1-dirty-qa-report/, "Step summary missing report name");
+            assert.match(summaryText, /FAIL/, "Step summary missing FAIL verdict");
+
+            console.log("Verified dirty snapshot failure and all expected ISO 19160-3 defects:", {
+              totalRecords: report.completeness.totalRecords,
+              nonFinite: report.coordinates.nonFinite,
+              nullIsland: report.coordinates.nullIsland,
+              stackedPointsCount: report.duplicates.stackedPointsCount,
+              stackedRecordsTotal: report.duplicates.stackedRecordsTotal,
+              missingStreetRaw: report.completeness.missingStreetRaw,
+              missingNumber: report.completeness.missingNumber,
+              headerLeaks: report.junk.headerLeaks,
+            });
+          '
+
+  clean-snapshot-must-pass:
+    name: Clean snapshot (v2-clean.csv) must pass strict gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run ISO 19160-3 audit on v2-clean.csv
+        id: clean_audit
+        uses: mailwoman/register-validate-action@main
+        with:
+          input-csv: data/v2-clean.csv
+          country: US
+          license: CC0-1.0
+          strict: "true"
+          report-name: v2-clean-qa-report
+          mailwoman-ref: main
+
+      - name: Verify strict pass, HTML report, and step summary
+        env:
+          AUDIT_OUTCOME: ${{ steps.clean_audit.outcome }}
+          VERDICT: ${{ steps.clean_audit.outputs.verdict }}
+          REPORT_JSON: ${{ steps.clean_audit.outputs.report-json }}
+          REPORT_HTML: ${{ steps.clean_audit.outputs.report-html }}
+          ERROR_COUNT: ${{ steps.clean_audit.outputs.error-count }}
+          WARNING_COUNT: ${{ steps.clean_audit.outputs.warning-count }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const assert = require("node:assert/strict");
+            const fs = require("node:fs");
+
+            assert.equal(process.env.AUDIT_OUTCOME, "success", "Expected clean_audit step outcome to be success");
+            assert.equal(process.env.VERDICT, "pass", "Expected action output verdict to be pass");
+            assert.equal(process.env.ERROR_COUNT, "0", `Expected error-count === 0, got ${process.env.ERROR_COUNT}`);
+            assert.equal(process.env.WARNING_COUNT, "0", `Expected warning-count === 0, got ${process.env.WARNING_COUNT}`);
+
+            const jsonPath = process.env.REPORT_JSON;
+            const htmlPath = process.env.REPORT_HTML;
+            assert.ok(jsonPath && fs.existsSync(jsonPath), `Missing JSON report: ${jsonPath}`);
+            assert.ok(htmlPath && fs.existsSync(htmlPath), `Missing HTML report: ${htmlPath}`);
+
+            const html = fs.readFileSync(htmlPath, "utf8");
+            assert.ok(html.length > 500, "HTML report unexpectedly short");
+            assert.match(html, /ISO 19160-3/, "HTML report missing ISO 19160-3 heading");
+
+            const report = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+            assert.equal(report.summary.pass, true, "Expected report.summary.pass === true");
+            assert.equal(report.completeness.totalRecords, 26);
+            assert.equal(report.coordinates.valid, 26);
+            assert.equal(report.coordinates.nonFinite, 0);
+            assert.equal(report.coordinates.nullIsland, 0);
+            assert.equal(report.coordinates.outOfRange, 0);
+            assert.equal(report.duplicates.stackedPointsCount, 0);
+            assert.equal(report.duplicates.duplicatePairsCount, 0);
+            assert.equal(report.completeness.missingStreetRaw, 0);
+            assert.equal(report.completeness.missingNumber, 0);
+            assert.equal(report.junk.headerLeaks, 0);
+
+            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+            assert.ok(summaryPath && fs.existsSync(summaryPath), "GITHUB_STEP_SUMMARY was not written");
+            const summaryText = fs.readFileSync(summaryPath, "utf8");
+            assert.match(summaryText, /v2-clean-qa-report/, "Step summary missing report name");
+            assert.match(summaryText, /PASS/, "Step summary missing PASS verdict");
+
+            console.log("Verified clean snapshot passed ISO 19160-3 strict gate with zero defects:", {
+              totalRecords: report.completeness.totalRecords,
+              validCoordinates: report.coordinates.valid,
+              errors: report.summary.issueCounts.errors,
+              warnings: report.summary.issueCounts.warnings,
+            });
+          '

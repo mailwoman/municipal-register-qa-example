@@ -1,0 +1,27 @@
+source_record_id,house_number,street_name,locality,region,postcode,lat,lon
+MUNI-0001,100,Cedar Ridge Rd,Riverbend,MN,55901,44.97110,-93.26110
+MUNI-0002,102,Cedar Ridge Rd,Riverbend,MN,55901,44.97125,-93.26115
+MUNI-0003,104,Cedar Ridge Rd,Riverbend,MN,55901,44.97140,-93.26120
+MUNI-0004,210,Birchwood Ln,Riverbend,MN,55901,44.97210,-93.26210
+MUNI-0005,212,Birchwood Ln,Riverbend,MN,55901,44.97225,-93.26215
+MUNI-0006,214,Birchwood Ln,Riverbend,MN,55901,44.97240,-93.26220
+MUNI-0007,305,Spruce Hollow Way,Riverbend,MN,55901,44.97310,-93.26310
+MUNI-0008,307,Spruce Hollow Way,Riverbend,MN,55901,44.97325,-93.26315
+MUNI-0009,412,Maple Crest Ave,Riverbend,MN,55901,44.97410,-93.26410
+MUNI-0010,414,Maple Crest Ave,Riverbend,MN,55901,44.97425,-93.26415
+MUNI-0101,501,Oakview Ter,Riverbend,MN,55901,44.97505,-93.26455
+MUNI-0102,503,Oakview Ter,Riverbend,MN,55901,44.97520,-93.26460
+MUNI-0103,505,Oakview Ter,Riverbend,MN,55901,44.97535,-93.26465
+MUNI-0104,507,Oakview Ter,Riverbend,MN,55901,44.97550,-93.26470
+MUNI-0105,509,Oakview Ter,Riverbend,MN,55901,44.97565,-93.26475
+MUNI-0106,511,Oakview Ter,Riverbend,MN,55901,44.97580,-93.26480
+MUNI-0201,601,Harbor Point Dr,Riverbend,MN,55901,44.97650,-93.26540
+MUNI-0202,603,Harbor Point Dr,Riverbend,MN,55901,44.97665,-93.26545
+MUNI-0301,101,Civic Center Plaza,Riverbend,MN,55901,44.97760,-93.26480
+MUNI-0302,103,Civic Center Plaza,Riverbend,MN,55901,44.97770,-93.26490
+MUNI-0303,105,Civic Center Plaza,Riverbend,MN,55901,44.97780,-93.26500
+MUNI-0304,107,Civic Center Plaza,Riverbend,MN,55901,44.97790,-93.26510
+MUNI-0305,109,Civic Center Plaza,Riverbend,MN,55901,44.97800,-93.26520
+MUNI-0306,111,Civic Center Plaza,Riverbend,MN,55901,44.97810,-93.26530
+MUNI-0401,710,Willow Bend Ct,Riverbend,MN,55901,44.97610,-93.26610
+MUNI-0402,712,Willow Bend Ct,Riverbend,MN,55901,44.97625,-93.26625
