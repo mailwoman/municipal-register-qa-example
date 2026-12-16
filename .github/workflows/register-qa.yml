@@ -35,6 +35,7 @@ jobs:
           VERDICT: ${{ steps.dirty_audit.outputs.verdict }}
           REPORT_JSON: ${{ steps.dirty_audit.outputs.report-json }}
           REPORT_HTML: ${{ steps.dirty_audit.outputs.report-html }}
+          REPORT_SUMMARY: ${{ steps.dirty_audit.outputs.report-summary }}
           ERROR_COUNT: ${{ steps.dirty_audit.outputs.error-count }}
           WARNING_COUNT: ${{ steps.dirty_audit.outputs.warning-count }}
         run: |
@@ -78,8 +79,8 @@ jobs:
             assert.ok(report.completeness.missingNumber >= 1, `Expected missingNumber >= 1, got ${report.completeness.missingNumber}`);
             assert.ok(report.junk.headerLeaks >= 1, `Expected headerLeaks >= 1, got ${report.junk.headerLeaks}`);
 
-            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-            assert.ok(summaryPath && fs.existsSync(summaryPath), "GITHUB_STEP_SUMMARY was not written");
+            const summaryPath = process.env.REPORT_SUMMARY;
+            assert.ok(summaryPath && fs.existsSync(summaryPath), `Missing rendered step summary: ${summaryPath}`);
             const summaryText = fs.readFileSync(summaryPath, "utf8");
             assert.match(summaryText, /v1-dirty-qa-report/, "Step summary missing report name");
             assert.match(summaryText, /FAIL/, "Step summary missing FAIL verdict");
@@ -120,6 +121,7 @@ jobs:
           VERDICT: ${{ steps.clean_audit.outputs.verdict }}
           REPORT_JSON: ${{ steps.clean_audit.outputs.report-json }}
           REPORT_HTML: ${{ steps.clean_audit.outputs.report-html }}
+          REPORT_SUMMARY: ${{ steps.clean_audit.outputs.report-summary }}
           ERROR_COUNT: ${{ steps.clean_audit.outputs.error-count }}
           WARNING_COUNT: ${{ steps.clean_audit.outputs.warning-count }}
         run: |
@@ -155,8 +157,8 @@ jobs:
             assert.equal(report.completeness.missingNumber, 0);
             assert.equal(report.junk.headerLeaks, 0);
 
-            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-            assert.ok(summaryPath && fs.existsSync(summaryPath), "GITHUB_STEP_SUMMARY was not written");
+            const summaryPath = process.env.REPORT_SUMMARY;
+            assert.ok(summaryPath && fs.existsSync(summaryPath), `Missing rendered step summary: ${summaryPath}`);
             const summaryText = fs.readFileSync(summaryPath, "utf8");
             assert.match(summaryText, /v2-clean-qa-report/, "Step summary missing report name");
             assert.match(summaryText, /PASS/, "Step summary missing PASS verdict");
