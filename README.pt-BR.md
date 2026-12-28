@@ -37,7 +37,6 @@ Todos os endereços em `data/` pertencem a um município fictício (`Riverbend, 
 
 ## Licenciamento
 
-- Os conjuntos de dados CSV sintéticos em `data/` são dedicados ao domínio público sob `CC0-1.0`.
-- Os arquivos de workflow e as ferramentas do repositório possuem licença dupla sob `AGPL-3.0-only OR LicenseRef-Commercial`.
+Este repositório de exemplo (conjuntos de dados CSV sintéticos em `data/` e arquivos de workflow iniciais) é dedicado ao domínio público sob `CC0-1.0`. A ação `mailwoman/register-validate-action` é licenciada sob `Apache-2.0`, e a CLI do Mailwoman permanece sob licença dupla `AGPL-3.0-only OR LicenseRef-Commercial`.
 
 Consulte [`LICENSE`](./LICENSE) para os termos completos.

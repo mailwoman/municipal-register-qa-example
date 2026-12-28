@@ -37,7 +37,6 @@ All addresses in `data/` belong to a fictional municipality (`Riverbend, MN 5590
 
 ## Licensing
 
-- Synthetic CSV datasets under `data/` are dedicated to the public domain under `CC0-1.0`.
-- Workflow files and repository tooling are dual-licensed under `AGPL-3.0-only OR LicenseRef-Commercial`.
+This example repository (synthetic CSV datasets under `data/` and starter workflow files) is dedicated to the public domain under `CC0-1.0`. The invoked `mailwoman/register-validate-action` is licensed under `Apache-2.0`, and the Mailwoman CLI remains dual-licensed under `AGPL-3.0-only OR LicenseRef-Commercial`.
 
 See [`LICENSE`](./LICENSE) for full terms.

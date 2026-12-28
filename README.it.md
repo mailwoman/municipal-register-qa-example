@@ -37,7 +37,6 @@ Tutti gli indirizzi in `data/` appartengono a un comune immaginario (`Riverbend,
 
 ## Licenze
 
-- I dataset CSV sintetici in `data/` sono dedicati al pubblico dominio sotto `CC0-1.0`.
-- I file di workflow e gli strumenti del repository sono concessi con doppia licenza `AGPL-3.0-only OR LicenseRef-Commercial`.
+Questo repository di esempio (dataset CSV sintetici in `data/` e file di workflow iniziali) è dedicato al pubblico dominio sotto `CC0-1.0`. `mailwoman/register-validate-action` è concesso in licenza `Apache-2.0` e la CLI Mailwoman mantiene la doppia licenza `AGPL-3.0-only OR LicenseRef-Commercial`.
 
 Consulta [`LICENSE`](./LICENSE) per i termini completi.

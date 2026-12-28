@@ -37,7 +37,6 @@
 
 ## ライセンス
 
-- `data/` 配下の合成 CSV データセットは `CC0-1.0` のもとでパブリックドメインに提供されています。
-- ワークフローファイルおよびリポジトリツールは `AGPL-3.0-only OR LicenseRef-Commercial` のデュアルライセンスで提供されています。
+このサンプルリポジトリ全体（`data/` 配下の合成 CSV データセットおよびスターターワークフローファイル）は `CC0-1.0` のもとでパブリックドメインに提供されています。呼び出される `mailwoman/register-validate-action` は `Apache-2.0`、Mailwoman CLI は `AGPL-3.0-only OR LicenseRef-Commercial` のデュアルライセンスです。
 
 全文は [`LICENSE`](./LICENSE) を参照してください。

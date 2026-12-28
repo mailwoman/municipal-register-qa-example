@@ -37,7 +37,6 @@ Alle Adressen in `data/` gehören zu einer fiktiven Gemeinde (`Riverbend, MN 559
 
 ## Lizenzierung
 
-- Synthetische CSV-Datensätze unter `data/` sind unter `CC0-1.0` gemeinfrei gewidmet.
-- Workflow-Dateien und Repository-Werkzeuge stehen unter der Doppellizenz `AGPL-3.0-only OR LicenseRef-Commercial`.
+Dieses Beispiel-Repository (synthetische CSV-Datensätze unter `data/` und Starter-Workflow-Dateien) ist unter `CC0-1.0` gemeinfrei gewidmet. `mailwoman/register-validate-action` steht unter `Apache-2.0`, und die Mailwoman-CLI bleibt doppelt lizenziert unter `AGPL-3.0-only OR LicenseRef-Commercial`.
 
 Siehe [`LICENSE`](./LICENSE) für die vollständigen Bedingungen.

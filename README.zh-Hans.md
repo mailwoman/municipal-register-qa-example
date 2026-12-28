@@ -37,7 +37,6 @@
 
 ## 许可协议
 
-- `data/` 下的合成 CSV 数据集依据 `CC0-1.0` 贡献至公共领域。
-- 工作流文件和仓库工具采用 `AGPL-3.0-only OR LicenseRef-Commercial` 双重许可。
+本示例仓库（`data/` 下的合成 CSV 数据集及入门工作流文件）整体依据 `CC0-1.0` 贡献至公共领域。调用的 `mailwoman/register-validate-action` 采用 `Apache-2.0` 许可，Mailwoman CLI 仍采用 `AGPL-3.0-only OR LicenseRef-Commercial` 双重许可。
 
 完整条款请参见 [`LICENSE`](./LICENSE)。

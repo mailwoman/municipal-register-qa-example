@@ -37,7 +37,6 @@
 
 ## 授權條款
 
-- `data/` 下的合成 CSV 資料集依 `CC0-1.0` 釋出至公眾領域。
-- 工作流程檔案與儲存庫工具採用 `AGPL-3.0-only OR LicenseRef-Commercial` 雙重授權。
+本範例儲存庫（`data/` 下的合成 CSV 資料集與起始工作流程檔案）整體依 `CC0-1.0` 釋出至公眾領域。呼叫的 `mailwoman/register-validate-action` 採用 `Apache-2.0` 授權，Mailwoman CLI 仍採 `AGPL-3.0-only OR LicenseRef-Commercial` 雙重授權。
 
 完整條款請參閱 [`LICENSE`](./LICENSE)。

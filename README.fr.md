@@ -37,7 +37,6 @@ Toutes les adresses dans `data/` appartiennent à une municipalité fictive (`Ri
 
 ## Licences
 
-- Les jeux de données CSV synthétiques sous `data/` sont placés dans le domaine public sous `CC0-1.0`.
-- Les fichiers de workflow et les outils du dépôt sont sous double licence `AGPL-3.0-only OR LicenseRef-Commercial`.
+Ce dépôt d'exemple (jeux de données CSV synthétiques sous `data/` et fichiers de workflow de démarrage) est placé dans le domaine public sous `CC0-1.0`. `mailwoman/register-validate-action` est sous licence `Apache-2.0` et la CLI Mailwoman reste sous double licence `AGPL-3.0-only OR LicenseRef-Commercial`.
 
 Consultez [`LICENSE`](./LICENSE) pour les conditions complètes.

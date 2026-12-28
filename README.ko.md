@@ -37,7 +37,6 @@
 
 ## 라이선스
 
-- `data/` 아래의 합성 CSV 데이터셋은 `CC0-1.0`에 따라 퍼블릭 도메인으로 헌정됩니다.
-- 워크플로 파일 및 저장소 도구는 `AGPL-3.0-only OR LicenseRef-Commercial`로 이중 라이선스됩니다.
+이 예제 저장소 전체(`data/` 아래의 합성 CSV 데이터셋과 스타터 워크플로 파일)는 `CC0-1.0`에 따라 퍼블릭 도메인으로 헌정됩니다. 호출되는 `mailwoman/register-validate-action`은 `Apache-2.0`, Mailwoman CLI는 `AGPL-3.0-only OR LicenseRef-Commercial` 이중 라이선스입니다.
 
 전체 약관은 [`LICENSE`](./LICENSE)를 참조하세요.
