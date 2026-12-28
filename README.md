@@ -14,7 +14,7 @@
 
 # Municipal Address Register QA Example
 
-Reference repository demonstrating automated, offline ISO 19160-3 address register quality gates using [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+Reference repository demonstrating automated, offline ISO 19160-3 address register quality checks with [Mailwoman](https://mailwoman.post) (the offline address intelligence platform) via [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## Synthetic address register snapshots
 

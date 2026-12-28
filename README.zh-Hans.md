@@ -14,7 +14,7 @@
 
 # 市政地址登记册质量保障示例
 
-参考仓库，演示如何使用 [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action) 对地址登记册执行自动化、离线的 ISO 19160-3 质量门禁检查。
+参考仓库，演示如何通过 [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action) 使用 [Mailwoman](https://mailwoman.post)（离线地址智能平台）对地址登记册执行自动化、离线的 ISO 19160-3 质量检查。
 
 ## 合成地址登记册快照
 

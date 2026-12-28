@@ -14,7 +14,7 @@
 
 # Exemplo de garantia de qualidade de cadastro municipal de endereços
 
-Repositório de referência que demonstra verificações de qualidade automatizadas e offline em conformidade com a norma ISO 19160-3 para cadastros de endereços usando [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+Repositório de referência que demonstra verificações de qualidade automatizadas e offline em conformidade com a norma ISO 19160-3 para cadastros de endereços com o [Mailwoman](https://mailwoman.post) (a plataforma offline de inteligência de endereços) por meio de [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## Snapshots sintéticos de cadastro de endereços
 

@@ -14,7 +14,7 @@
 
 # Esempio di controllo qualità del registro comunale degli indirizzi
 
-Repository di riferimento che dimostra controlli di qualità automatizzati e offline conformi a ISO 19160-3 per i registri degli indirizzi tramite [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+Repository di riferimento che dimostra controlli di qualità automatizzati e offline conformi a ISO 19160-3 per i registri degli indirizzi con [Mailwoman](https://mailwoman.post) (la piattaforma offline di intelligence per gli indirizzi) tramite [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## Istantanee sintetiche del registro degli indirizzi
 

@@ -14,7 +14,7 @@
 
 # 市政地址名冊品質保證範例
 
-參考儲存庫，示範如何使用 [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action) 執行自動化、離線的 ISO 19160-3 地址名冊品質把關。
+參考儲存庫，示範如何透過 [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action) 使用 [Mailwoman](https://mailwoman.post)（離線地址智慧平台）執行自動化、離線的 ISO 19160-3 地址名冊品質檢查。
 
 ## 合成地址名冊快照
 

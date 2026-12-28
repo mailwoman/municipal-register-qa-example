@@ -14,7 +14,7 @@
 
 # Beispiel für kommunale Adressregister-Qualitätssicherung
 
-Referenz-Repository zur Demonstration automatisierter, offline ausführbarer ISO-19160-3-Qualitätsprüfungen für Adressregister mit [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+Referenz-Repository zur Demonstration automatisierter, offline ausführbarer ISO-19160-3-Qualitätsprüfungen für Adressregister mit [Mailwoman](https://mailwoman.post) (der Offline-Plattform für Adressintelligenz) über [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## Synthetische Adressregister-Snapshots
 

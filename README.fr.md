@@ -14,7 +14,7 @@
 
 # Exemple d'assurance qualité de registre municipal d'adresses
 
-Dépôt de référence illustrant des contrôles qualité automatisés et hors ligne conformes à la norme ISO 19160-3 pour les registres d'adresses à l'aide de [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+Dépôt de référence illustrant des contrôles qualité automatisés et hors ligne conformes à la norme ISO 19160-3 pour les registres d'adresses avec [Mailwoman](https://mailwoman.post) (la plateforme d'intelligence d'adresses hors ligne) via [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## Instantanés synthétiques de registre d'adresses
 

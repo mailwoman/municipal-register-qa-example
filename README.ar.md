@@ -16,7 +16,7 @@
 
 # مثال ضمان جودة سجل العناوين البلدي
 
-مستودع مرجعي يوضح بوابات جودة مؤتمتة تعمل دون اتصال بالإنترنت وفق معيار ISO 19160-3 لسجلات العناوين باستخدام [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+مستودع مرجعي يوضح بوابات جودة مؤتمتة تعمل دون اتصال بالإنترنت وفق معيار ISO 19160-3 لسجلات العناوين مع [Mailwoman](https://mailwoman.post) (منصة ذكاء العناوين العاملة دون اتصال بالإنترنت) عبر [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## لقطات سجل العناوين الاصطناعية
 

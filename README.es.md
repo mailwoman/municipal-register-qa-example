@@ -14,7 +14,7 @@
 
 # Ejemplo de control de calidad de registro municipal de direcciones
 
-Repositorio de referencia que demuestra puertas de calidad automatizadas y sin conexión conforme a ISO 19160-3 para registros de direcciones mediante [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
+Repositorio de referencia que demuestra puertas de calidad automatizadas y sin conexión conforme a ISO 19160-3 para registros de direcciones con [Mailwoman](https://mailwoman.post) (la plataforma sin conexión de inteligencia de direcciones) mediante [`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action).
 
 ## Instantáneas sintéticas del registro de direcciones
 

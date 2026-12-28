@@ -14,7 +14,7 @@
 
 # 自治体住所台帳 QA サンプル
 
-[`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action) を用いた、自動かつオフラインの ISO 19160-3 住所台帳品質ゲートを示すリファレンスリポジトリです。
+[`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action) を介してオフライン住所インテリジェンス基盤 [Mailwoman](https://mailwoman.post) を用いた、自動かつオフラインの ISO 19160-3 住所台帳品質チェックを示すリファレンスリポジトリです。
 
 ## 合成住所台帳スナップショット
 

@@ -14,7 +14,7 @@
 
 # 지자체 주소 대장 QA 예제
 
-[`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action)을 사용하여 자동화된 오프라인 ISO 19160-3 주소 대장 품질 게이트를 시연하는 참조 저장소입니다.
+[`mailwoman/register-validate-action`](https://github.com/mailwoman/register-validate-action)을 통해 오프라인 주소 인텔리전스 플랫폼 [Mailwoman](https://mailwoman.post)을 활용한 자동화된 오프라인 ISO 19160-3 주소 대장 품질 검사를 시연하는 참조 저장소입니다.
 
 ## 합성 주소 대장 스냅샷
 
